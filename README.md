@@ -6,6 +6,7 @@
 **Instructor:** Professor Patricia McManus  
 **Author:** Brandon Matias (Solo Engineer — Group 7)  
 **Main AI Portfolio:** [AI-Portfolio-Brandon-Matias](https://github.com/BrandonLee-98/AI-Portfolio-Brandon-Matias)
+**Colab Notebook:** [SilverShield Notebook](https://colab.research.google.com/drive/1vZG_oln2k47qHHGJ6fyLlcd9ayK65Y0H?usp=sharing)
 
 ---
 
