@@ -69,31 +69,34 @@ SilverShield AI is built on a **Retrieval-Augmented Generation (RAG)** and **Lan
 
 ---
 
-## 📊 Evaluation Metrics & Performance Benchmarks
+## 📊 My Evaluation Results
 
-To ensure reliability and user safety for a vulnerable demographic, the pipeline is validated against strict quantitative benchmarks:
-
-* **Retrieval Accuracy (`≥ 95%`):** FAISS vector search accurately matches incoming phishing patterns to their corresponding FTC/AARP threat category.
-* **End-to-End Latency (`< 4.0 seconds`):** Fast in-memory retrieval and response generation prevent user abandonment while evaluating suspicious messages.
-* **Privacy Compliance (`100%`):** Automated unit tests verify zero leakage of 9-digit SSNs and 16-digit credit card patterns to external LLM endpoints.
-* **Zero False-Negative Assurance:** Hard-coded prompt guardrails forbid the model from certifying any unknown link as "100% safe," always advising direct institutional verification.
+| Benchmark Metric | Target | My Result |
+| :--- | :--- | :--- |
+| **Dataset Completeness (After Preprocessing)** | 100% | **100.0%** (up from 95.17%) |
+| **5-Fold Cross-Validated F1 Score** | >= 0.90 | **1.0000** |
+| **Top-1 RAG Retrieval Accuracy vs. Baseline** | >= 95% | **100.0%** (vs. 74.0% keyword baseline) |
+| **PII Redaction Compliance** | 100% | **100.0%** |
+| **10-Scenario Task Execution & RL Step-Down** | Pass | **Pass** (0 unhandled exceptions) |
+| **Emergency Red-Team Escalation** | Pass | **Pass** |
 
 ---
 
-## 📁 Repository Structure
+## 📂 Repository Structure
 
 ```text
 ITAI-2377-Data-Science/
-├── docs/
-│   └── MD_Group7_ITAI2377.pdf          # Comprehensive Project Plan & Architecture Specification
-├── notebooks/
-│   ├── 01_data_ingestion_eda.ipynb     # Early healthcare/clinical ETL & MinMaxScaler preprocessing labs
-│   └── 02_silvershield_ai_final.ipynb  # End-to-end SilverShield AI RAG, PII scrubber, and simulator notebook
+├── README.md                              # Project overview & benchmarks
+├── SilverShield_AI_ITAI2377.ipynb         # Full Google Colab notebook
 ├── data/
-│   └── synthetic_scam_templates.json   # Structured training scenarios & red-flag metadata
-└── README.md                           # Project documentation
+│   ├── silvershield_dataset.csv           # Raw 150-record labeled dataset
+│   ├── silvershield_processed.csv         # Cleaned & feature-engineered dataset
+│   └── evaluation_results.json            # Saved benchmark metrics & test outputs
+└── figures/
+    ├── fig1_preprocessing_before_after.png
+    ├── fig2_feature_importance.png
+    └── fig3_evaluation_benchmarks.png
 ```
-
 ---
 
 ## ⚖️ Ethical Considerations
@@ -108,3 +111,14 @@ Advising elderly users on financial security carries high stakes: a false negati
 2. AARP. (2025). *Fraud Watch Network Scam Tracking Database*.
 3. Lewis, P., et al. (2020). *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks*. Advances in Neural Information Processing Systems, 33.
 4. Johnson, J., Douze, M., & Jégou, H. (2019). *Billion-Scale Similarity Search with GPUs (FAISS)*. IEEE Transactions on Big Data.
+
+---
+
+## 👥 Team & Contributions
+
+**Course:** ITAI 2377 — Data Science for AI • **Group:** Group 7 (Solo Engineer)
+
+| Team Member | Role | What I Worked On |
+| :--- | :--- | :--- |
+| **Brandon Matias** | Solo Engineer (Group 7) | Built the 150-record dataset, 4-stage preprocessing pipeline, 6 domain features, FAISS RAG index, Gemini + offline fallback responses, two-way adaptive RL tracker, automated benchmarks, Colab notebook, and final PDF report (`FN_BrandonMatias_Group7_ITAI2377.pdf`). |
+---
