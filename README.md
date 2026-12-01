@@ -1,8 +1,8 @@
 [⬅️ Back to Main AI Program Portfolio](https://github.com/BrandonLee-98/AI-Portfolio-Brandon-Matias)
 
-# 🛡️ ITAI 2377: Data Science for AI — *SilverShield AI*
+# 🛡️ ITAI 2377: Data Science for AI — *SilverShield*
 
-**Course:** ITAI 2377 — Data Science for Artificial Intelligence (Houston Community College)  
+**Course:** ITAI 2377 — Data Science for Artificial Intelligence (Houston City College)  
 **Instructor:** Professor Patricia McManus  
 **Author:** Brandon Matias (Solo Engineer — Group 7)  
 **Main AI Portfolio:** [AI-Portfolio-Brandon-Matias](https://github.com/BrandonLee-98/AI-Portfolio-Brandon-Matias)
@@ -15,10 +15,10 @@ This repository houses my coursework, data preprocessing prototypes, and final p
 
 ---
 
-## 🎯 Final Project: *SilverShield AI* (Interactive Scam Detection Companion)
+## 🎯 Final Project: *SilverShield* (Interactive Scam Detection Companion)
 
 ### Project Purpose
-Modern financial fraud targeting older adults has evolved far beyond obvious spam emails—incorporating AI voice cloning, spoofed IRS/bank SMS alerts, and high-urgency social engineering. **SilverShield AI** is a patient, jargon-free AI learning companion and threat-verification assistant designed to empower seniors and their families. Adapted from my [ScamGuard AI (ITAI 2376 Deep Learning)](https://github.com/BrandonLee-98/ScamGaurd-DataProxy) project, it actively trains users to spot red flags in a safe environment and verifies suspicious messages against grounded fraud registries.
+Modern financial fraud targeting older adults has evolved far beyond obvious spam emails—incorporating AI voice cloning, spoofed IRS/bank SMS alerts, and high-urgency social engineering. **SilverShield** is a patient, jargon-free AI learning companion and threat-verification assistant designed to empower seniors and their families. It actively trains users to spot red flags in a safe environment and verifies suspicious messages against grounded fraud registries.
 
 ### Core Capabilities
 1. **Interactive Simulator (Training Mode):** An in-app mock chat environment (`ipywidgets` in Google Colab) that role-plays 10 realistic phishing and social engineering scenarios (e.g., grandparent emergency scams, fake bank lockouts) without violating telecom A2P/SMS simulation restrictions.
@@ -30,7 +30,7 @@ Modern financial fraud targeting older adults has evolved far beyond obvious spa
 
 ## 🏗️ Data Science Pipeline & System Architecture
 
-SilverShield AI is built on a **Retrieval-Augmented Generation (RAG)** and **Domain Feature Engineering** pipeline optimized for zero-cost, in-memory execution in Google Colab:
+SilverShield is built on a **Retrieval-Augmented Generation (RAG)** and **Domain Feature Engineering** pipeline optimized for zero-cost, in-memory execution in Google Colab:
 
 ```text
 [User Pastes Suspicious Message / Simulation Response]
@@ -91,7 +91,7 @@ SilverShield AI is built on a **Retrieval-Augmented Generation (RAG)** and **Dom
 ```text
 ITAI-2377-Data-Science/
 ├── README.md                              # Project overview & benchmarks
-├── SilverShield_AI_ITAI2377.ipynb         # Full Google Colab notebook
+├── SilverShield_Notebook.ipynb         # Full Google Colab notebook
 ├── data/
 │   ├── silvershield_dataset.csv           # Raw 150-record labeled dataset
 │   ├── silvershield_processed.csv         # Cleaned & feature-engineered dataset
@@ -106,7 +106,7 @@ ITAI-2377-Data-Science/
 
 ## ⚖️ Ethical Considerations
 
-Advising elderly users on financial security carries high stakes: a false negative could lead to financial loss, while technical jargon can cause confusion or panic. SilverShield AI is explicitly framed as an **educational companion rather than a definitive cybersecurity clearance tool**, pairing every analysis with clear, actionable verification steps and strict local-first privacy protections.
+Advising elderly users on financial security carries high stakes: a false negative could lead to financial loss, while technical jargon can cause confusion or panic. SilverShield is explicitly framed as an **educational companion rather than a definitive cybersecurity clearance tool**, pairing every analysis with clear, actionable verification steps and strict local-first privacy protections.
 
 ---
 
