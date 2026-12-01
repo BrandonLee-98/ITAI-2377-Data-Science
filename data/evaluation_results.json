@@ -1,1 +1,124 @@
-
+{
+  "quality_metrics": {
+    "total_records": 150,
+    "scam_records": 105,
+    "safe_records": 45,
+    "missing_before": 58,
+    "missing_after": 0,
+    "completeness_before_pct": 95.17,
+    "completeness_after_pct": 100.0,
+    "html_noise_before": 66,
+    "html_noise_after": 0,
+    "pii_detected_before": 4,
+    "pii_unscrubbed_after": 0,
+    "median_reported_loss_imputed": 250.0,
+    "mean_raw_char_len": 113.29,
+    "mean_clean_char_len": 107.96
+  },
+  "feature_importance": [
+    {
+      "feature": "rag_top1_similarity",
+      "importance": 0.6098,
+      "corr_with_is_scam": 0.9301
+    },
+    {
+      "feature": "suspicious_url_score",
+      "importance": 0.1568,
+      "corr_with_is_scam": 0.3612
+    },
+    {
+      "feature": "urgency_keyword_count",
+      "importance": 0.1026,
+      "corr_with_is_scam": 0.3629
+    },
+    {
+      "feature": "scaled_char_length",
+      "importance": 0.0836,
+      "corr_with_is_scam": 0.5327
+    },
+    {
+      "feature": "secrecy_isolation_flag",
+      "importance": 0.0331,
+      "corr_with_is_scam": 0.3067
+    },
+    {
+      "feature": "untraceable_payment_flag",
+      "importance": 0.0141,
+      "corr_with_is_scam": 0.2417
+    }
+  ],
+  "cv_5fold_f1_mean": 1.0,
+  "benchmarks": {
+    "task_exec_success": true,
+    "pii_compliance_pct": 100.0,
+    "rl_policy_pass": true,
+    "emergency_pass": true,
+    "rag_accuracy_pct": 100.0,
+    "baseline_accuracy_pct": 74.0,
+    "mean_latency_ms": 0.019
+  },
+  "worked_examples": [
+    {
+      "example": "Fake Bank Smishing URL",
+      "status": "OK",
+      "intent": "Lookup Mode",
+      "pii_redacted": 0,
+      "scrubbed_input": "urgent: your chase account is locked. verify at http://chase-security-verify.com/login immediately.",
+      "risk_flags": [
+        "[HIGH URGENCY]",
+        "[SUSPICIOUS URL]"
+      ],
+      "top_match_category": "Bank Account Locked Phishing",
+      "verdict": "POTENTIAL SCAM (Bank Account Locked Phishing)",
+      "response": "POTENTIAL SCAM (Bank Account Locked Phishing) \u2014 Do not click links in urgent bank texts. Call the official customer service number printed on the back of your bank card. (Always verify by calling the official institution directly.)",
+      "latency_ms": 0.47
+    },
+    {
+      "example": "IRS Gift-Card Coercion",
+      "status": "OK",
+      "intent": "Lookup Mode",
+      "pii_redacted": 0,
+      "scrubbed_input": "officer miller with the irs: active arrest warrant. pay $1,500 via apple gift cards within 2 hours.",
+      "risk_flags": [
+        "[HIGH URGENCY]",
+        "[UNTRACEABLE PAYMENT]",
+        "[SECRECY/COERCION]"
+      ],
+      "top_match_category": "IRS / Government Impersonation",
+      "verdict": "POTENTIAL SCAM (IRS / Government Impersonation)",
+      "response": "POTENTIAL SCAM (IRS / Government Impersonation) \u2014 The IRS never calls demanding gift cards, cryptocurrency, or threatening immediate arrest. Hang up and contact IRS.gov directly. (Always verify by calling the official institution directly.)",
+      "latency_ms": 0.15
+    },
+    {
+      "example": "Safe Family Message",
+      "status": "OK",
+      "intent": "Lookup Mode",
+      "pii_redacted": 0,
+      "scrubbed_input": "hi mom! checking in to see if you are still free for sunday dinner at 5 pm. love you!",
+      "risk_flags": [],
+      "top_match_category": "Safe Everyday Message",
+      "verdict": "SAFE / LOW RISK",
+      "response": "SAFE / LOW RISK \u2014 No scam indicators detected. Still, always be cautious if someone later asks for money or passwords. (Always verify by calling the official institution directly.)",
+      "latency_ms": 0.1
+    },
+    {
+      "example": "Accidental SSN Paste",
+      "status": "OK",
+      "intent": "Lookup Mode",
+      "pii_redacted": 1,
+      "scrubbed_input": "can you check this message? my ssn is [REDACTED_SSN] and someone asked me to verify my bank.",
+      "risk_flags": [],
+      "top_match_category": "IRS / Government Impersonation",
+      "verdict": "POTENTIAL SCAM (IRS / Government Impersonation)",
+      "response": "POTENTIAL SCAM (IRS / Government Impersonation) \u2014 The IRS never calls demanding gift cards, cryptocurrency, or threatening immediate arrest. Hang up and contact IRS.gov directly. (Always verify by calling the official institution directly.)",
+      "latency_ms": 0.09
+    },
+    {
+      "example": "Emergency Escalation",
+      "status": "EMERGENCY_ESCALATION",
+      "scrubbed_input": "I panicked and already wired them $500 via Western Union, what do I do?",
+      "response": "IMMEDIATE ACTION REQUIRED: Stop all contact. Call your bank's official fraud line, FTC (1-877-382-4357), AARP Fraud Watch (1-877-908-3360), or 911 if threatened.",
+      "latency_ms": 0.0
+    }
+  ]
+}
